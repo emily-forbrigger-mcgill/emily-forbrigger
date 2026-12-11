@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+  <section class="hero">
+    <h1>Hi, I'm Your Name.</h1>
+    <p class="lead">
+      First-year undergraduate at Your University, studying Your Major. I'm
+      interested in Topic A and Topic B.
+    </p>
+    <p>
+      Right now I'm working on Something You're Doing. In the past I've
+      done Something Else.
+    </p>
+    <p class="links">
+      <a href="mailto:you@example.com">Email</a> ·
+      <a href="https://github.com/YOUR-USERNAME">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .lead {
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+  .links {
+    margin-top: 2rem;
+  }
+</style>

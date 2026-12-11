@@ -1,23 +1,157 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'Personal academic website' } = Astro.props;
+const siteName = 'Your Name';
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const nav = [
+  { href: `${base}/`, label: 'Home' },
+  { href: `${base}/about/`, label: 'About' },
+  { href: `${base}/projects/`, label: 'Projects' },
+  { href: `${base}/cv/`, label: 'CV' },
+];
+const currentPath = Astro.url.pathname;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-name" href={`${base}/`}>{siteName}</a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>&copy; {new Date().getFullYear()} {siteName}</small>
+      </div>
+    </footer>
+  </body>
 </html>
 
+<style is:global>
+  :root {
+    --bg: #fdfdfc;
+    --text: #1c1c1c;
+    --muted: #6b6b6b;
+    --accent: #2b5fd9;
+    --border: #e4e4e0;
+    --max-width: 42rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151515;
+      --text: #ececec;
+      --muted: #9a9a9a;
+      --accent: #7aa2ff;
+      --border: #2d2d2d;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+</style>
+
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .site-name {
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  main {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    min-height: 60vh;
+  }
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+    color: var(--muted);
+  }
 </style>
