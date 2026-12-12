@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const interests = [
+  'Physics and mathematics',
+  'Philosophy',
+  'Science communication and journalism',
+  'Creative writing: poetry and short stories',
+  'Music: singing and guitar',
+];
+---
+
+<Layout title="About" description="About Emily Forbrigger: how I think about physics, my research, and what I'm looking for.">
+  <p class="eyebrow">About</p>
+  <h1>Physics, stories, and a bit of music</h1>
+
+  <p class="lead">
+    I'm a first-year undergraduate at McGill University, studying physics.
+  </p>
+
+  <p>
+    I got into physics before I really knew what it was; I just liked the concept of it.
+    The more I learn, the more I see it as a way of telling stories. Physics is
+    foundational, and its stories tell us about ourselves and about how the universe
+    works. That's why it sits so naturally beside my creative writing and my interest in
+    philosophy. There's music in the universe, too.
+  </p>
+  <p>
+    Physics matches how I think, and it still leaves room for interdisciplinary work,
+    which is a big part of what I want to do with it.
+  </p>
+
+  <h2>What I'm looking for</h2>
+  <p>
+    I'm looking for a <strong>summer research position in mathematics or physics</strong>.
+    I've done experimental and theoretical work on the granular flow of a magnetic
+    hourglass, and pure mathematics on braids, so I'm open to either. If you think I could
+    be a fit for your group, I'd love to hear from you at
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>Research</h2>
+  <p>
+    I'm part of Team Canada for the International Physics Tournament, where I research
+    the granular flow of a magnetic hourglass and prepare for the tournament in Italy.
+    Before McGill, I spent a year as a junior researcher at the University of Toronto
+    Scarborough, studying braids with mathematical analysis and publishing a paper in the
+    University of Toronto's <a href={site.mathazine}>Mathazine</a>. There's more on the
+    <a href={`${base}/projects/`}>projects page</a>.
+  </p>
+
+  <h2>Beyond research</h2>
+  <ul>
+    <li>
+      <strong>Montreal Math Circle:</strong> Director of Communications. I run the website
+      and marketing, write lesson plans, and teach youth in person.
+    </li>
+    <li>
+      <strong>Diversity in Math (McGill):</strong> First Year Representative. I help
+      organize undergraduate seminars and events for an accessible math community.
+    </li>
+    <li>
+      <strong>McGill Science Undergraduate Research Journal:</strong> Contributing writer
+      for <em>The Abstract</em>, where I write science journalism
+      (<a href={site.abstractWriters}>meet the writers</a>).
+    </li>
+  </ul>
+
+  <h2>Interests</h2>
+  <ul>
+    {interests.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>Contact</h2>
+  <p>
+    <a href={`mailto:${site.email}`}>Email</a> is best. You can also find me on
+    <a href={site.linkedin}>LinkedIn</a> and <a href={site.github}>GitHub</a>, or see my
+    <a href={`${base}/cv/`}>CV</a>.
+  </p>
+</Layout>
+
+<style>
+  .lead {
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+</style>

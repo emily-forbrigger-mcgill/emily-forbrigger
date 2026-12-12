@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+type Piece = { title: string; kind: string; year: string; href?: string; blurb?: string };
+
+// Add poems, stories, and articles here. `href` and `blurb` are optional, for example:
+//   { title: 'Title of a poem', kind: 'Poem', year: '2026', href: 'https://…', blurb: 'One line about it.' },
+const pieces: Piece[] = [];
+---
+
+<Layout title="Writing" description="Poetry, short stories, and science journalism by Emily Forbrigger.">
+  <p class="eyebrow">Writing</p>
+  <h1>Writing</h1>
+  <p class="lead">
+    I write poetry and short stories, and I write about science for other students. For me
+    they belong together: physics and writing both try to say something true about how
+    things work.
+  </p>
+
+  <h2>Science writing</h2>
+  <p>
+    I'm a contributing writer for <em>The Abstract</em>, the science journalism
+    publication of the McGill Science Undergraduate Research Journal. My first article is
+    forthcoming. You can <a href={site.abstractWriters}>meet the writers</a>.
+  </p>
+
+  <h2>Poetry and short stories</h2>
+  <p>I self-publish poetry and short stories.</p>
+
+  {
+    pieces.length > 0 && (
+      <ul class="pieces">
+        {pieces.map((p) => (
+          <li>
+            <h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3>
+            <p class="meta">
+              {p.kind} · {p.year}
+            </p>
+            {p.blurb && <p>{p.blurb}</p>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Layout>
+
+<style>
+  .lead {
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+  h2 {
+    margin-top: 2.5rem;
+  }
+  .pieces {
+    list-style: none;
+    padding: 0;
+  }
+  .pieces li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .meta {
+    margin: 0.15rem 0 0.4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

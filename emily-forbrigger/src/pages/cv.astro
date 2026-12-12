@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+type Entry = {
+  heading: string;
+  sub: string;
+  dates: string;
+  location: string;
+  details?: string[];
+  links?: { label: string; href: string }[];
+};
+
+// Edit your details here. Each entry has a bold `heading`, an italic `sub` line,
+// `dates`, `location`, and optional bullet `details` and `links`.
+const sections: { title: string; entries: Entry[] }[] = [
+  {
+    title: 'Education',
+    entries: [
+      {
+        heading: 'McGill University',
+        sub: 'Bachelor of Science in Physics',
+        dates: 'September 2026 – Present',
+        location: 'Montreal, Quebec',
+      },
+      {
+        heading: 'De La Salle College "Oaklands"',
+        sub: 'High School Diploma',
+        dates: 'September 2022 – June 2026',
+        location: 'Toronto, Ontario',
+      },
+    ],
+  },
+  {
+    title: 'Research Experience',
+    entries: [
+      {
+        heading: 'Team Canada Physics Researcher',
+        sub: 'McGill University',
+        dates: 'September 2026 – Present',
+        location: 'Montreal, Quebec',
+        details: [
+          'Participate in International Physics Tournament for Team Canada',
+          'Collaborate on researching the granular flow of a magnetic hourglass',
+          'Prepare experiments, theory, and presentations for in-person tournament in Italy',
+        ],
+      },
+      {
+        heading: 'Junior Researcher',
+        sub: 'University of Toronto Scarborough',
+        dates: 'July 2025 – July 2026',
+        location: 'Toronto, Ontario',
+        details: [
+          'Studied braid samples through mathematical analysis',
+          'Translated braid diagrams into algebraic language',
+          'Published a paper in the University of Toronto’s Mathazine',
+        ],
+        links: [{ label: 'Mathazine paper (PDF)', href: site.mathazine }],
+      },
+    ],
+  },
+  {
+    title: 'Other Experience',
+    entries: [
+      {
+        heading: 'Director of Communications',
+        sub: 'Montreal Math Circle',
+        dates: 'September 2026 – Present',
+        location: 'Toronto, Ontario',
+        details: [
+          'Develop MMC’s website and marketing strategies',
+          'Create lesson plans for engaging math circles',
+          'Educate youth in person across Montreal',
+        ],
+      },
+      {
+        heading: 'First Year Representative',
+        sub: 'Diversity in Math, McGill Undergraduate Club',
+        dates: 'September 2026 – Present',
+        location: 'Montreal, Quebec',
+        details: [
+          'Spearhead undergraduate math seminars',
+          'Plan events to foster an accessible math community at McGill',
+          'Introduce students to new opportunities in mathematics',
+        ],
+      },
+      {
+        heading: 'Contributing Writer',
+        sub: 'McGill Science Undergraduate Research Journal',
+        dates: 'September 2026 – Present',
+        location: 'Montreal, Quebec',
+        details: [
+          'Publish science journalism articles for The Abstract',
+          'Research advanced topics in physics and math',
+          'Communicate findings to an audience with varying science backgrounds',
+        ],
+      },
+    ],
+  },
+];
+
+// Add citations here (one string each) and a "Research Presentations" section appears.
+const presentations: string[] = [];
+
+const skills = {
+  'Programming Languages': ['Python (intermediate)', 'HTML & CSS (intermediate)'],
+  Languages: ['Japanese (beginner)'],
+};
+
+const interests = {
+  'Creative Writing': 'Self-publish poetry and short stories',
+  Music: 'Singer and guitarist for local shows',
+};
+---
+
+<Layout title="CV" description="Emily Forbrigger's CV: education, research, and experience.">
+  <h1>Curriculum Vitae</h1>
+  <!-- When your PDF is ready (without your street address), put it in the `public`
+  folder as cv.pdf and uncomment:
+  <p><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/cv.pdf`}>Download PDF</a></p> -->
+
+  {
+    sections.map((s) => (
+      <section>
+        <h2>{s.title}</h2>
+        {s.entries.map((e) => (
+          <div class="entry">
+            <div class="row">
+              <strong>{e.heading}</strong>
+              <span class="side">{e.dates}</span>
+            </div>
+            <div class="row sub">
+              <em>{e.sub}</em>
+              <em class="side">{e.location}</em>
+            </div>
+            {e.details && (
+              <ul>
+                {e.details.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            )}
+            {e.links && e.links.length > 0 && (
+              <p class="entry-links">
+                {e.links.map((l, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={l.href}>{l.label}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </div>
+        ))}
+      </section>
+    ))
+  }
+
+  {
+    presentations.length > 0 && (
+      <section>
+        <h2>Research Presentations</h2>
+        <ul class="plain">
+          {presentations.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Specialized Skills</h2>
+    <ul class="plain">
+      {
+        Object.entries(skills).map(([group, items]) => (
+          <li>
+            <strong>{group}:</strong> {items.join(', ')}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Other Interests</h2>
+    <ul class="plain">
+      {
+        Object.entries(interests).map(([name, text]) => (
+          <li>
+            <strong>{name}:</strong> {text}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+  h2 {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.3rem;
+  }
+  .entry {
+    margin-bottom: 1.25rem;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .side {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  ul {
+    margin: 0.4rem 0 0;
+  }
+  .entry-links {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>

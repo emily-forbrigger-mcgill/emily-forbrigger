@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+type Talk = {
+  title: string;
+  where: string;
+  detail: string;
+  links?: { label: string; href: string }[];
+};
+
+// Add talks, posters, and presentations here. Put finished ones in `past`, and add
+// `links` (slides, poster PDF, abstract) when you have them.
+const upcoming: Talk[] = [
+  {
+    title: 'International Physics Tournament, with Team Canada',
+    where: 'Italy',
+    detail:
+      'Preparing experiments, theory, and presentations on the granular flow of a magnetic hourglass for the in-person tournament.',
+  },
+];
+
+const past: Talk[] = [];
+
+const sections = [
+  { title: 'Upcoming', talks: upcoming },
+  { title: 'Past', talks: past },
+].filter((s) => s.talks.length > 0);
+---
+
+<Layout title="Talks" description="Talks, posters, and presentations by Emily Forbrigger.">
+  <p class="eyebrow">Talks &amp; posters</p>
+  <h1>Talks</h1>
+  <p class="intro">
+    Presentations and posters, with slides linked when they're available. Questions or
+    invitations are welcome at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  {
+    sections.map((s) => (
+      <section>
+        <h2>{s.title}</h2>
+        <ul>
+          {s.talks.map((t) => (
+            <li>
+              <h3>{t.title}</h3>
+              <p class="meta">{t.where}</p>
+              <p>{t.detail}</p>
+              {t.links && t.links.length > 0 && (
+                <p>
+                  {t.links.map((l, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={l.href}>{l.label}</a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Layout>
+
+<style>
+  .intro {
+    color: var(--muted);
+  }
+  section {
+    margin-top: 2.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .meta {
+    margin: 0.15rem 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

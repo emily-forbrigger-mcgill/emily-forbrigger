@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const posts = (await getCollection('notes', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fmt = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout title="Notes" description="Notes from Emily Forbrigger on physics, mathematics, and writing.">
+  <p class="eyebrow">Notes</p>
+  <h1>Notes</h1>
+  <p class="intro">Thoughts on what I'm learning in physics, mathematics, and beyond.</p>
+
+  {
+    posts.length > 0 ? (
+      <ul class="posts">
+        {posts.map((post) => (
+          <li>
+            <p class="date">{fmt.format(post.data.date)}</p>
+            <h2>
+              <a href={`${base}/notes/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            {post.data.description && <p>{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">No posts yet. Check back soon.</p>
+    )
+  }
+</Layout>
+
+<style>
+  .intro,
+  .empty {
+    color: var(--muted);
+  }
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+  }
+  .posts li {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .date {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  h2 {
+    margin: 0.2rem 0 0.4rem;
+  }
+  h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  h2 a:hover {
+    color: var(--accent);
+  }
+  .posts p:last-child {
+    margin-bottom: 0;
+  }
+</style>
