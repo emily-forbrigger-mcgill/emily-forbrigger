@@ -5,15 +5,17 @@ interface Props {
 }
 
 const { title, description = 'Personal academic website' } = Astro.props;
-const siteName = 'Your Name';
+const siteName = 'Emily Forbrigger';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+// Only list pages that exist, otherwise the link 404s.
+// Uncomment each one when you create its file in src/pages/.
 const nav = [
   { href: `${base}/`, label: 'Home' },
-  { href: `${base}/about/`, label: 'About' },
-  { href: `${base}/projects/`, label: 'Projects' },
-  { href: `${base}/cv/`, label: 'CV' },
+  // { href: `${base}/about/`, label: 'About' },
+  // { href: `${base}/projects/`, label: 'Projects' },
+  // { href: `${base}/cv/`, label: 'CV' },
 ];
 const currentPath = Astro.url.pathname;
 ---
